@@ -1,0 +1,7 @@
+{
+  "name": "ledgerops-ai-api",
+  "private": true,
+  "scripts": {
+    "build:vercel": "echo FastAPI runtime ready"
+  }
+}

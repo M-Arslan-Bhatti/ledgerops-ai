@@ -1,0 +1,11 @@
+backend/.venv/
+backend/.venv-win/
+backend/.pytest_cache/
+backend/data/
+backend/test-uploads/
+backend/**/*.db
+.vercel-backend/
+.git/
+infra/
+**/__pycache__/
+*.tar.gz

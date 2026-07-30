@@ -1,0 +1,6 @@
+aws_region              = "eu-west-2"
+environment             = "production"
+frontend_origin         = "https://ledgerops-ai.vercel.app"
+github_repository       = "YOUR_GITHUB_USERNAME/ledgerops-ai"
+database_url_secret_arn = "arn:aws:secretsmanager:eu-west-2:123456789012:secret:ledgerops/database-url"
+odoo_api_key_secret_arn = "arn:aws:secretsmanager:eu-west-2:123456789012:secret:ledgerops/odoo-api-key"

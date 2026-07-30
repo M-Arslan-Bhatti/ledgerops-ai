@@ -1,0 +1,46 @@
+services:
+  frontend:
+    build:
+      context: .
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000/api/v1
+    ports:
+      - "3000:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      ENVIRONMENT: development
+      FRONTEND_ORIGIN: http://localhost:3000
+      DATABASE_URL: sqlite:////data/ledgerops.db
+      UPLOAD_DIR: /data/uploads
+      ODOO_MOCK: "true"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ledgerops_data:/data
+
+  redis:
+    image: redis:7.4-alpine
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+
+  n8n:
+    image: n8nio/n8n:1.102.4
+    environment:
+      GENERIC_TIMEZONE: Europe/London
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n/workflows:/workflows:ro
+
+volumes:
+  ledgerops_data:
+  redis_data:
+  n8n_data:

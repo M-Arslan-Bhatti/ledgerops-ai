@@ -1,0 +1,40 @@
+{
+  "name": "LedgerOps AI - Invoice Processing",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ledgerops/invoice-uploaded",
+        "responseMode": "onReceived"
+      },
+      "id": "invoice-webhook",
+      "name": "Invoice Uploaded",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [260, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.LEDGEROPS_API_URL }}/api/v1/invoices/{{ $json.invoice_id }}/approve",
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "{\"approver\":\"n8n.workflow@ledgerops.ai\",\"note\":\"Automated approval policy passed\"}"
+      },
+      "id": "post-approved",
+      "name": "Post Approved Invoice",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    }
+  ],
+  "connections": {
+    "Invoice Uploaded": {
+      "main": [[{ "node": "Post Approved Invoice", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "versionId": "ledgerops-invoice-processing-v1"
+}

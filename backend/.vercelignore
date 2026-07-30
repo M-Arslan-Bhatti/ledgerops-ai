@@ -1,0 +1,8 @@
+.venv/
+.venv-win/
+.pytest_cache/
+tests/
+data/
+test-uploads/
+*.db
+**/__pycache__/
